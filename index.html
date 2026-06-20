@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICEAIS 2027 – International Conference on Emerging AI Systems in Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0D1B2A;--navy-mid:#1A2E42;--blue:#1E6FA5;--blue-light:#3A9BD5;--gold:#C9A84C;--gold-light:#E8C97A;--off-white:#F7F5F0;--text:#1C1C1C;--muted:#6B7280;--border:#E2DDD6}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:var(--text);font-size:15px;line-height:1.7}
+nav{position:sticky;top:0;z-index:100;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:60px;border-bottom:2px solid var(--gold)}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:18px;letter-spacing:1px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;letter-spacing:0.4px;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold-light)}
+.hero{background:var(--navy);padding:72px 48px 80px;position:relative;overflow:hidden}
+.hero-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:2px;margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);color:#fff;line-height:1.2;max-width:700px;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{color:rgba(255,255,255,0.6);font-size:15px;max-width:560px;margin-bottom:40px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:32px;margin-bottom:40px}
+.hero-meta-item{color:rgba(255,255,255,0.85);font-size:14px}
+.hero-meta-item span{display:block;color:var(--gold);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.btn-gold{background:var(--gold);color:var(--navy);border:none;padding:12px 28px;font-size:13px;font-weight:600;letter-spacing:0.5px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;margin-right:12px;transition:background 0.2s}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline-white{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.4);padding:12px 28px;font-size:13px;font-weight:500;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color 0.2s}
+.btn-outline-white:hover{border-color:#fff}
+.dates-strip{background:var(--off-white);border-bottom:1px solid var(--border);padding:28px 48px;display:flex;flex-wrap:wrap;gap:0}
+.date-item{flex:1;min-width:160px;padding:0 28px;border-right:1px solid var(--border)}
+.date-item:first-child{padding-left:0}
+.date-item:last-child{border-right:none}
+.date-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px}
+.date-value{font-size:14px;font-weight:600;color:var(--navy)}
+section{padding:72px 48px}
+section:nth-child(even){background:var(--off-white)}
+.section-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;font-weight:600}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);color:var(--navy);margin-bottom:16px;line-height:1.25}
+.synopsis-text{max-width:820px;color:#3D3D3D;font-size:15px;line-height:1.8;columns:2;column-gap:48px}
+.synopsis-text p{margin-bottom:14px}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:8px}
+.topic-card{border:1px solid var(--border);border-left:3px solid var(--gold);background:#fff;padding:14px 18px;border-radius:2px;font-size:13px;font-weight:500;color:var(--navy-mid)}
+.cfp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.timeline-list{list-style:none}
+.timeline-list li{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.timeline-list li:last-child{border-bottom:none}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px}
+.tl-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.tl-date{font-size:15px;font-weight:600;color:var(--navy)}
+.cfp-info p{margin-bottom:16px;color:var(--muted);font-size:14px}
+.cfp-info strong{color:var(--navy)}
+.committee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.committee-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:16px 20px}
+.committee-role{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--blue);margin-bottom:4px;font-weight:600}
+.committee-name{font-size:14px;font-weight:600;color:var(--navy)}
+.committee-affil{font-size:12px;color:var(--muted);margin-top:2px}
+.advisory-columns{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.advisory-list{list-style:none}
+.advisory-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.advisory-list li:last-child{border-bottom:none}
+.adv-name{font-weight:600;color:var(--navy)}
+.adv-inst{color:var(--muted);font-size:12px}
+.board-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--gold);display:inline-block}
+.venue-box{background:var(--navy);color:#fff;border-radius:4px;padding:40px;max-width:640px}
+.venue-box h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:12px}
+.venue-box p{color:rgba(255,255,255,0.75);font-size:14px;line-height:1.8}
+.venue-box .venue-note{margin-top:16px;font-size:13px;color:rgba(255,255,255,0.5)}
+.editors-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.editor-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:3px;padding:24px}
+.editor-card .name{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.editor-card .role{font-size:12px;color:var(--muted);margin-bottom:12px}
+.editor-card .dept{font-size:13px;color:var(--text)}
+.editor-card a{color:var(--blue);font-size:13px;text-decoration:none}
+.editor-card a:hover{text-decoration:underline}
+footer{background:var(--navy);color:rgba(255,255,255,0.5);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;border-top:2px solid var(--gold)}
+.footer-logo{color:var(--gold);font-family:'Playfair Display',serif;font-size:15px}
+footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+footer a:hover{color:var(--gold)}
+@media(max-width:700px){nav{padding:0 20px}.nav-links{display:none}.hero,section,.dates-strip,footer{padding-left:20px;padding-right:20px}.synopsis-text{columns:1}.cfp-grid,.advisory-columns,.editors-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ICEAIS 2027</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cfp">Call for Papers</a></li>
+    <li><a href="#committee">Committee</a></li>
+    <li><a href="#advisory">Advisory Board</a></li>
+    <li><a href="#venue">Venue</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-tag">ICEAIS 2027</div>
+  <h1>International Conference on<br><em>Emerging AI Systems</em><br>in Engineering</h1>
+  <p class="hero-sub">A premier international platform for researchers, academicians, engineers, and technology innovators to present the latest advancements in Artificial Intelligence and its transformative role in modern engineering.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span>Date</span>October 31 – November 1, 2027</div>
+    <div class="hero-meta-item"><span>Venue</span>Manipal University Jaipur, Rajasthan, India</div>
+    <div class="hero-meta-item"><span>Mode</span>Hybrid (In-person + Online)</div>
+    <div class="hero-meta-item"><span>Publisher</span>Springer LNNS</div>
+  </div>
+  <a href="#cfp" class="btn-gold">Submit Your Paper</a>
+  <a href="#about" class="btn-outline-white">Learn More</a>
+</header>
+
+<div class="dates-strip">
+  <div class="date-item"><div class="date-label">Call for Papers Opens</div><div class="date-value">April 15, 2027</div></div>
+  <div class="date-item"><div class="date-label">Full Paper Deadline</div><div class="date-value">September 1, 2027</div></div>
+  <div class="date-item"><div class="date-label">Notification</div><div class="date-value">October 1, 2027</div></div>
+  <div class="date-item"><div class="date-label">Camera Ready</div><div class="date-value">October 15, 2027</div></div>
+  <div class="date-item"><div class="date-label">Conference</div><div class="date-value">Oct 31 – Nov 1, 2027</div></div>
+</div>
+
+<section id="about">
+  <div class="section-eyebrow">About the Conference</div>
+  <h2 class="section-title">Bridging AI Research &amp; Engineering Practice</h2>
+  <div class="synopsis-text">
+    <p>The International Conference on Emerging AI Systems in Engineering (ICEAIS 2027) serves as a premier international platform for researchers, academicians, scientists, industry experts, engineers, and technology innovators to present and discuss the latest advancements in Artificial Intelligence and its transformative role in modern engineering systems.</p>
+    <p>The conference highlights cutting-edge developments in machine learning, deep learning, generative AI, intelligent automation, robotics, computer vision, natural language processing, cyber-physical systems, smart manufacturing, Industry 5.0, digital twins, Internet of Things (IoT), cloud-edge computing, and AI-enabled sustainable engineering solutions.</p>
+    <p>Special emphasis is placed on responsible and sustainable AI, explainable AI systems, intelligent cybersecurity, autonomous systems, AI ethics, quantum AI, blockchain-integrated intelligent systems, and AI-driven optimization for smart environments.</p>
+    <p>The proceedings of ICEAIS 2027 will be published by Springer in the Lecture Notes in Networks and Systems series, providing a comprehensive collection of peer-reviewed research contributions. The conference aims to bridge the gap between academic research and industrial practice through interdisciplinary collaboration among experts from computer science, electronics, mechanical, civil, electrical, cybersecurity, healthcare, renewable energy, and smart infrastructure sectors.</p>
+  </div>
+
+  <div class="section-eyebrow" style="margin-top:48px">Topics of Interest</div>
+  <h3 style="font-size:18px;font-weight:600;color:var(--navy);margin-bottom:20px">Conference Tracks</h3>
+  <div class="topics-grid">
+    <div class="topic-card">Machine Learning &amp; Deep Learning</div>
+    <div class="topic-card">Generative AI &amp; Foundation Models</div>
+    <div class="topic-card">Computer Vision &amp; Image Processing</div>
+    <div class="topic-card">Natural Language Processing</div>
+    <div class="topic-card">Intelligent Automation &amp; Robotics</div>
+    <div class="topic-card">Cyber-Physical Systems</div>
+    <div class="topic-card">Internet of Things (IoT) &amp; Edge AI</div>
+    <div class="topic-card">Smart Manufacturing &amp; Industry 5.0</div>
+    <div class="topic-card">Digital Twins</div>
+    <div class="topic-card">Explainable AI (XAI)</div>
+    <div class="topic-card">AI in Cybersecurity</div>
+    <div class="topic-card">Quantum AI</div>
+    <div class="topic-card">Blockchain-Integrated AI Systems</div>
+    <div class="topic-card">AI for Healthcare Engineering</div>
+    <div class="topic-card">Sustainable &amp; Green AI</div>
+    <div class="topic-card">Autonomous Systems &amp; AI Ethics</div>
+  </div>
+</section>
+
+<section id="cfp">
+  <div class="section-eyebrow">Submissions</div>
+  <h2 class="section-title">Call for Papers</h2>
+  <div class="cfp-grid">
+    <div>
+      <p style="color:var(--muted);margin-bottom:24px">We invite original, unpublished research contributions presenting novel theoretical or applied work in AI and engineering systems. All submissions undergo rigorous double-blind peer review by at least two independent TPC members.</p>
+      <ul class="timeline-list">
+        <li><div class="tl-dot"></div><div><div class="tl-label">Call for Papers Opens</div><div class="tl-date">April 15, 2027</div></div></li>
+        <li><div class="tl-dot"></div><div><div class="tl-label">Full Paper Submission Deadline</div><div class="tl-date">September 1, 2027</div></div></li>
+        <li><div class="tl-dot"></div><div><div class="tl-label">Notification of Acceptance</div><div class="tl-date">October 1, 2027</div></div></li>
+        <li><div class="tl-dot"></div><div><div class="tl-label">Camera Ready Submission</div><div class="tl-date">October 15, 2027</div></div></li>
+        <li><div class="tl-dot"></div><div><div class="tl-label">Registration Deadline</div><div class="tl-date">October 15, 2027</div></div></li>
+        <li><div class="tl-dot" style="background:var(--navy)"></div><div><div class="tl-label">Conference Dates</div><div class="tl-date">October 31 – November 1, 2027</div></div></li>
+      </ul>
+    </div>
+    <div class="cfp-info">
+      <p><strong>Submission Guidelines</strong><br>Authors are invited to submit original papers (not under review elsewhere) through the conference management system. Papers must be formatted according to Springer's LNNS template.</p>
+      <p><strong>Review Process</strong><br>All submitted papers will be reviewed by at least two independent members of the Technical Program Committee. The expected acceptance rate is 20–25% of total submissions.</p>
+      <p><strong>Publication</strong><br>Accepted and presented papers will be published in Springer Lecture Notes in Networks and Systems (LNNS). At least one author per accepted paper must register and present at the conference.</p>
+      <p><strong>Plagiarism Policy</strong><br>All submissions are checked for originality. Papers must be original contributions not published or under consideration elsewhere.</p>
+      <p><strong>Conference Webpage</strong><br><a href="http://www.icsdc.co.in" style="color:var(--blue)">www.icsdc.co.in</a></p>
+      <br>
+      <a href="#contact" class="btn-gold" style="font-size:13px">Submit Your Paper →</a>
+    </div>
+  </div>
+</section>
+
+<section id="committee">
+  <div class="section-eyebrow">Organization</div>
+  <h2 class="section-title">Organizing Committee</h2>
+  <div class="committee-grid">
+    <div class="committee-card"><div class="committee-role">Chief Patron</div><div class="committee-name">Sh. S. Vaitheeswaran</div><div class="committee-affil">Chairperson, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">Patron</div><div class="committee-name">Prof. N. N. Sharma</div><div class="committee-affil">President, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">Co-Patron</div><div class="committee-name">Prof. Karunakar Kotegar A</div><div class="committee-affil">Pro-President, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">Co-Patron</div><div class="committee-name">Prof. Amit Soni</div><div class="committee-affil">Registrar, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">General Chair</div><div class="committee-name">Prof. Kuldip Singh Sangwan</div><div class="committee-affil">Dean – FoSTA, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">General Co-Chair</div><div class="committee-name">Prof. Roheet Bhatnagar</div><div class="committee-affil">Associate Dean, SCSE, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">Program Chair</div><div class="committee-name">Prof. Sunil Kumar</div><div class="committee-affil">Head – Dept. of CCE, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">Program Co-Chair</div><div class="committee-name">Dr. Saumya Goel</div><div class="committee-affil">Dept. of CCE, Manipal University Jaipur</div></div>
+    <div class="committee-card"><div class="committee-role">Program Co-Chair</div><div class="committee-name">Mr. Aditya Narayan Hati</div><div class="committee-affil">Asst. Professor, Dept. of CCE, Manipal University Jaipur</div></div>
+  </div>
+
+  <h3 style="margin-top:48px;margin-bottom:20px;font-size:16px;font-weight:700;color:var(--navy)">Volume Editors</h3>
+  <div class="editors-grid">
+    <div class="editor-card">
+	
+      <div class="name">Dr. Shikha Maheshwari</div>
+      <div class="role">Professor &amp; Volume Editor</div>
+      <div class="dept">CDOE<br>Manipal University Jaipur, India</div>
+    </div>
+    <div class="editor-card">
+      <div class="name">Dr. Pramod Singh Rathore</div>
+      <div class="dept">Manipal University Jaipur, India</div>
+      <div style="margin-top:10px">
+        <a href="mailto:pramod.rathore@jaipur.manipal.edu">pramod.rathore@jaipur.manipal.edu</a><br>
+        <a href="https://jaipur.manipal.edu/faculty-details.php?url=301/mr" target="_blank" style="margin-top:4px;display:inline-block">Faculty Profile ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="advisory">
+  <div class="section-eyebrow">Expert Panels</div>
+  <h2 class="section-title">Advisory Boards</h2>
+  <div class="advisory-columns">
+    <div>
+      <div class="board-title">International Advisory Board</div>
+      <ul class="advisory-list">
+        <li><div class="adv-name">Prof. Bahman Javadi</div><div class="adv-inst">Western Sydney University, Australia</div></li>
+        <li><div class="adv-name">Dr. Shitharth Selvarajan</div><div class="adv-inst">Leeds Beckett University, UK</div></li>
+        <li><div class="adv-name">Prof. Fatos Xhafa</div><div class="adv-inst">Universitat Politècnica de Catalunya, Spain</div></li>
+        <li><div class="adv-name">Dr. Hasmat Malik</div><div class="adv-inst">Universiti Teknologi Malaysia</div></li>
+        <li><div class="adv-name">Dr. Thippa Reddy Gadekallu</div><div class="adv-inst">Jiaxing University, China</div></li>
+        <li><div class="adv-name">Prof. Jaejeung Kim</div><div class="adv-inst">Chungnam National University, South Korea</div></li>
+        <li><div class="adv-name">Dr. Saurabh Singh</div><div class="adv-inst">Woosong University, South Korea</div></li>
+        <li><div class="adv-name">Dr. Arfat Ahmad Khan</div><div class="adv-inst">Khon Kaen University, Thailand</div></li>
+        <li><div class="adv-name">Prof. Keshav Dahal</div><div class="adv-inst">University of the West of Scotland, UK</div></li>
+        <li><div class="adv-name">Dr. Pranay Bhardwaj</div><div class="adv-inst">New York University Abu Dhabi, UAE</div></li>
+        <li><div class="adv-name">Dr. Farid Nait-Abdesselam</div><div class="adv-inst">Paris Cité University, France</div></li>
+        <li><div class="adv-name">Dr. Suman Ghosh</div><div class="adv-inst">Huawei Finland Research Center, Finland</div></li>
+        <li><div class="adv-name">Dr. Eleonora De Filippi</div><div class="adv-inst">University of Strasbourg, France</div></li>
+        <li><div class="adv-name">Dr. Edmar Candeia Gurjao</div><div class="adv-inst">Federal University of Campina Grande, Brazil</div></li>
+        <li><div class="adv-name">Dr. Ladislav Polak</div><div class="adv-inst">Brno University of Technology, Czech Republic</div></li>
+        <li><div class="adv-name">Dr. Nishit Aman</div><div class="adv-inst">Chulalongkorn University, Bangkok</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="board-title">National Advisory Board</div>
+      <ul class="advisory-list">
+        <li><div class="adv-name">Prof. Abhishek Pandey</div><div class="adv-inst">Chandigarh University, India</div></li>
+        <li><div class="adv-name">Prof. Danish Ali Khan</div><div class="adv-inst">NIT Jamshedpur, India</div></li>
+        <li><div class="adv-name">Prof. M. N. Hoda</div><div class="adv-inst">BVICAM, New Delhi, India</div></li>
+        <li><div class="adv-name">Prof. Rashmi Agarwal</div><div class="adv-inst">Manav Rachna University, Faridabad</div></li>
+        <li><div class="adv-name">Dr. Aditya Gupta</div><div class="adv-inst">Thapar Institute, Patiala</div></li>
+        <li><div class="adv-name">Dr. Anshul Verma</div><div class="adv-inst">Banaras Hindu University, Varanasi</div></li>
+        <li><div class="adv-name">Dr. Geeta Sikka</div><div class="adv-inst">NIT Delhi, India</div></li>
+        <li><div class="adv-name">Dr. Geetanjali Rathee</div><div class="adv-inst">Netaji Subhas Institute of Technology, Delhi</div></li>
+        <li><div class="adv-name">Dr. Monu Bhagat</div><div class="adv-inst">IIT Kharagpur, India</div></li>
+        <li><div class="adv-name">Dr. Parul Tomar</div><div class="adv-inst">J. C. Bose University YMCA, Faridabad</div></li>
+        <li><div class="adv-name">Dr. Sandeep Kumar Panda</div><div class="adv-inst">ICFAI University, Hyderabad</div></li>
+        <li><div class="adv-name">Dr. Vibha Jain</div><div class="adv-inst">Chitkara University, Chandigarh</div></li>
+        <li><div class="adv-name">Dr. Vijay Kumar Vyas</div><div class="adv-inst">ICFAI University, Jaipur</div></li>
+        <li><div class="adv-name">Dr. Abhishek Narwaria</div><div class="adv-inst">MITS Gwalior, India</div></li>
+        <li><div class="adv-name">Dr. Shobit Srivastava</div><div class="adv-inst">Dr. RML Avadh University, Ayodhya</div></li>
+        <li><div class="adv-name">Dr. Sudesh Kumar Prajapati</div><div class="adv-inst">IGNTU Amarkantak, India</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="section-eyebrow">Location</div>
+  <h2 class="section-title">Conference Venue</h2>
+  <div class="venue-box">
+    <h3>Manipal University Jaipur</h3>
+    <p>Dehmi Kalan, Off Jaipur-Ajmer Expressway<br>Jaipur, Rajasthan, India – 303007</p>
+    <p class="venue-note">Situated approximately 30 km from Jaipur Main Bus Stand, Railway Station, and Airport. Accessible by OLA/Uber/local taxi or auto.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-eyebrow">Enquiries</div>
+  <h2 class="section-title">Contact the Editors</h2>
+  <div class="editors-grid">
+    <div class="editor-card">
+      <div class="name">Dr. Shikha Maheshwari</div>
+      <div class="role">Professor, Dept. of CCE</div>
+      <div class="dept">Manipal University Jaipur, Rajasthan, India – 303007</div>
+    </div>
+    <div class="editor-card">
+      <div class="name">Dr. Pramod Singh Rathore</div>
+      <div class="role">Assistant Professor, Dept. of CCE</div>
+      <div class="dept">Manipal University Jaipur, Rajasthan, India – 303007</div>
+      <div style="margin-top:12px">
+        <a href="mailto:pramod.rathore@jaipur.manipal.edu">pramod.rathore@jaipur.manipal.edu</a><br>
+        <a href="https://jaipur.manipal.edu/faculty-details.php?url=301/mr" target="_blank" style="margin-top:4px;display:inline-block">Faculty Profile ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">ICEAIS 2027</div>
+    <div style="margin-top:6px">© 2027 ICEAIS · Manipal University Jaipur · Rajasthan, India</div>
+  </div>
+  <div style="display:flex;gap:20px">
+    <a href="#cfp">Call for Papers</a>
+    <a href="#committee">Committee</a>
+    <a href="#venue">Venue</a>
+    <a href="http://www.icsdc.co.in" target="_blank">Conference Website</a>
+  </div>
+</footer>
+
+</body>
+</html>
